@@ -1,0 +1,448 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'din';
+  src: url('/fonts/din.ttf') format('truetype');
+  /* Path to the font file */
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  direction: rtl;
+  text-align: right;
+  font-family: 'din', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #2d6a4f;
+  /* --primary: #1DB954; */
+  --secondary: #000000;
+  --accent: #10b981;
+  --background: #ededed;
+  --container: #000;
+  --destructive: #cd4227;
+  --destructive-foreground: #fff;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-background: var(--background);
+  --color-container: var(--container);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+
+  --radius-primary: 12px
+}
+
+
+/* Spotify-style custom scrollbar */
+.custom-scroll {
+  /* For Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: #9ca3af #f3f4f6;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+  border-radius: 6px;
+  border: 2px solid #f3f4f6;
+  transition: background-color 0.2s ease;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:active {
+  background: #4b5563;
+}
+
+.custom-scroll::-webkit-scrollbar-corner {
+  background: #f3f4f6;
+}
+
+
+
+/* Custom Swiper styles */
+.swiper {
+  overflow: hidden !important;
+}
+
+.swiper-wrapper {
+  display: flex;
+}
+
+.swiper-slide {
+  flex-shrink: 0;
+  width: auto;
+  height: auto;
+  position: relative;
+  transition-property: transform;
+}
+
+/* Custom pagination styles */
+.swiper-pagination {
+  position: relative !important;
+  margin-top: 1rem;
+}
+
+.swiper-pagination-bullet {
+  width: 8px !important;
+  height: 8px !important;
+  margin: 0 4px !important;
+  border-radius: 50% !important;
+  opacity: 1 !important;
+  transition: all 0.3s ease !important;
+}
+
+.swiper-pagination-bullet-active {
+  transform: scale(1.2) !important;
+}
+
+/* RTL support */
+.swiper[dir="rtl"] .swiper-slide {
+  text-align: right;
+}
+
+/* Ensure proper spacing */
+.swiper-slide>* {
+  height: 100%;
+}
+
+/* Custom slider styles */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 4px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2d6a4f;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 8px rgba(45, 106, 79, 0.3);
+}
+
+.slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2d6a4f;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.slider::-moz-range-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 8px rgba(45, 106, 79, 0.3);
+}
+
+
+/* PDF Viewer Styles */
+.pdf-viewer-modal {
+  backdrop-filter: blur(4px);
+}
+
+.pdf-viewer-iframe {
+  border: none;
+  background: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.pdf-viewer-toolbar {
+  background: linear-gradient(to right, #f8f9fa, #e9ecef);
+  border-bottom: 1px solid #dee2e6;
+}
+
+.pdf-viewer-controls button {
+  transition: all 0.2s ease;
+}
+
+.pdf-viewer-controls button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.pdf-viewer-zoom-indicator {
+  background: rgba(45, 106, 79, 0.1);
+  border: 1px solid rgba(45, 106, 79, 0.2);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-weight: 500;
+  color: #2d6a4f;
+}
+
+.pdf-viewer-status-bar {
+  background: linear-gradient(to right, #f8f9fa, #e9ecef);
+  border-top: 1px solid #dee2e6;
+  font-size: 11px;
+}
+
+/* Loading animation */
+.pdf-loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .pdf-viewer-controls {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pdf-viewer-controls button {
+    min-width: 40px;
+  }
+
+  .pdf-viewer-zoom-indicator {
+    min-width: 50px;
+  }
+}
+
+/* Fullscreen mode */
+.pdf-viewer-fullscreen {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9999 !important;
+  border-radius: 0 !important;
+}
+
+.pdf-viewer-fullscreen .pdf-viewer-iframe {
+  height: calc(100vh - 120px) !important;
+}
+
+
+/* album builder */
+
+/* Album Builder Styles */
+.album-builder-container {
+  position: relative;
+}
+
+/* Drag and Drop Styles */
+.draggable-song {
+  transition: all 0.2s ease;
+  transform-origin: center;
+}
+
+.draggable-song:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.draggable-song.is-dragging {
+  transform: rotate(5deg);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+/* Track Number Styling */
+.track-number {
+  font-family: "SF Mono", "Monaco", "Inconsolata", "Roboto Mono", monospace;
+  font-weight: 600;
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+  border-radius: 6px;
+  padding: 4px 8px;
+  min-width: 32px;
+  text-align: center;
+}
+
+/* Song Selection Styles */
+.song-selector {
+  transition: all 0.3s ease;
+}
+
+.song-selector:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(45, 106, 79, 0.1);
+}
+
+.song-selector.selected {
+  background: linear-gradient(135deg, rgba(45, 106, 79, 0.05), rgba(45, 106, 79, 0.1));
+  border-color: #2d6a4f;
+  transform: translateY(-1px);
+}
+
+/* Modal Animations */
+.album-builder-modal {
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Loading States */
+.album-builder-loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.album-builder-loading::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .album-builder-modal {
+    margin: 10px;
+    max-height: calc(100vh - 20px);
+  }
+
+  .song-selector {
+    padding: 12px;
+  }
+
+  .track-number {
+    min-width: 28px;
+    font-size: 12px;
+  }
+}
+
+/* Custom Scrollbar */
+.album-builder-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.album-builder-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.album-builder-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.album-builder-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Drag Handle Styles */
+.drag-handle {
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.drag-handle:hover {
+  opacity: 1;
+}
+
+/* Empty State Animations */
+.empty-state {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Success States */
+.success-animation {
+  animation: successPulse 0.6s ease-out;
+}
+
+@keyframes successPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background-color: rgba(255, 255, 255, 0.5);
+  animation: ripple-animation 800ms ease-out;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
